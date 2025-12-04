@@ -1,0 +1,156 @@
+Project Prompt for CardSwapHub Platform
+
+Overview:
+We are building a platform called CardSwapHub, which allows users to buy, sell, and redeem gift cards. The platform should enable real-time validation of gift cards, bank account verification via the NUBAN API, and should provide reward points for users. The platform needs a clean, modern, and responsive UI/UX. It should be secure, scalable, and capable of handling real-time interactions.
+
+Core Features
+
+User Profile Management
+
+Sign Up/Login: Users should sign up with their email and have the option to add a profile picture.
+
+Profile Setup: After registration, users must add personal information (name, phone number, email) and bank account details (bank name, account number, account holder's name).
+
+Bank Account Validation: Use the NUBAN API to validate the entered bank account details in real-time.
+
+Transaction History: Users should be able to view all gift card redemptions, withdrawals, and reward points earned.
+
+Gift Card Redemption
+
+Submit Gift Cards: Users can submit gift cards by uploading a photo or entering an e-code.
+
+Manual Verification: The admin should manually verify the gift card and approve or reject it.
+
+Admin Approval/Reject: Admins will approve or reject the submitted cards based on the card’s validity.
+
+Exchange Rates: Admins should be able to set and adjust exchange rates for different gift cards (iTunes, Google Play, etc.).
+
+Bank Account Management and Withdrawal
+
+Default Bank Account: Users can set and validate a default bank account for withdrawals.
+
+Withdrawal Request: Once a card is redeemed and funds are available, users can request a withdrawal to their bank account, PayPal, or crypto wallet.
+
+Bank Account Validation: Every time a user requests a withdrawal, validate their bank details using the NUBAN API.
+
+Manual Approval: Admins will approve the withdrawal request before processing it.
+
+Automatic or Manual Adjustments: After a card redemption, admins can adjust the withdrawal amount if needed.
+
+Reward Points System
+
+Earning Points: Users earn points for each gift card submission, successful redemption, and referral.
+
+Viewing Points: Users can view their reward points balance in their profile and on the dashboard.
+
+Redeeming Points: Users can redeem points for transaction fee discounts, priority processing, or gift cards. Admins will manage the redeemable rewards.
+
+Admin Control Panel
+
+Manage Users: Admins can view, edit, or deactivate user accounts.
+
+Transaction Review: Admins can approve or reject gift card redemption requests and review transaction history.
+
+Exchange Rate Management: Admins can modify exchange rates for different gift cards and update them as needed.
+
+Withdrawals: Admins can approve or reject withdrawals after confirming bank account validity.
+
+Reward Points Management: Admins can distribute points for special actions and manage rewards.
+
+Bank Account Verification: Admins should be able to verify and change a user’s bank account details if needed.
+
+Security Features
+
+Two-Factor Authentication (2FA):
+
+Users should have the option to enable 2FA for enhanced security during login and withdrawal requests.
+
+Password and Email Security:
+
+Password Reset: Users should be able to reset their password through a secure email link.
+
+Email Verification: Email addresses should be verified upon registration.
+
+Data Security:
+
+Encryption: Encrypt sensitive data (like bank account details and passwords) using industry standards (e.g., AES-256, bcrypt for passwords).
+
+Session Management: Implement secure cookies, session expiration, and automatic logout after a period of inactivity.
+
+Anti-Fraud Measures:
+
+Integrate checks to monitor suspicious activities like unusual withdrawal requests or multiple failed logins.
+
+Admins should be notified of fraudulent activity in real time.
+
+UI/UX Design
+
+Responsive Design:
+
+The platform should be responsive, adjusting to various devices (mobile, tablet, desktop).
+
+Webflow Motion can be used for smooth animations and transitions.
+
+User-Friendly Dashboard:
+
+User Dashboard: Display the balance, reward points, recent transactions, and options to submit gift cards, withdraw funds, and view transaction history.
+
+Admin Dashboard: Provide an overview of pending transactions, user profiles, exchange rates, and withdrawal requests.
+
+Profile Settings Page:
+
+Users should be able to upload/change their profile picture, update personal details, change their password, and add bank account details.
+
+Interactive Forms:
+
+Gift Card Submission: A form where users can upload images or enter codes.
+
+Bank Account Input: Forms for users to enter bank account details and validate them using the NUBAN API.
+
+Tech Stack
+
+Frontend:
+
+HTML5, CSS (TailwindCSS), JavaScript (AJAX for real-time validation and interactions).
+
+Webflow for animations and motion design.
+
+Backend:
+
+PHP (for server-side logic, user authentication, card redemption, transaction processing).
+
+MySQL/PostgreSQL for database management (storing user data, transactions, and exchange rates).
+
+API Integrations:
+
+NUBAN API (for bank account validation).
+
+Gift Card Verification API (e.g., TAPI, Custom API) for checking gift card authenticity.
+
+Payment Gateways: PayPal, Stripe for withdrawals; Coinbase API for cryptocurrency payouts.
+
+Security:
+
+SSL/TLS for HTTPS encryption.
+
+Two-Factor Authentication (2FA) integration.
+
+AES-256 encryption for sensitive data.
+
+Next Steps for Development
+
+Set up the User Profile Management System (Registration, Profile Setup, and Bank Account Validation using NUBAN API).
+
+Design the Dashboard and Admin Panel with all necessary functionalities.
+
+Implement Gift Card Redemption and the manual verification process for card submissions.
+
+Integrate Reward Points System for earning, viewing, and redeeming points.
+
+Ensure Full Security: Implement 2FA, password reset, SSL/TLS encryption, and session management.
+
+Testing: Test for UI responsiveness, API integrations, security flaws, and overall functionality.
+
+Deploy the Platform on a secure server and conduct live testing with real users.
+
+Launch and Promote: After everything is set up, launch the platform with a marketing strategy for attracting users.

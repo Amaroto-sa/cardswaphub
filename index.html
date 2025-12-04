@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardSwapHub - Premium Gift Card Exchange Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <style>
+        :root {
+            --primary: #7c3aed;
+            --primary-dark: #6d28d9;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --accent: #ec4899;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            border-radius: 10px;
+        }
+
+        /* Premium Glass Effect */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.36);
+        }
+
+        .glass-effect-heavy {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(25px) saturate(200%);
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #7c3aed 0%, #ec4899 50%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradient-shift 8s ease infinite;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        }
+
+        .gradient-border {
+            position: relative;
+            background: linear-gradient(135deg, var(--dark), var(--dark)), 
+                        linear-gradient(135deg, var(--primary), var(--accent));
+            background-clip: padding-box, border-box;
+            background-origin: padding-box, border-box;
+            border: 2px solid transparent;
+        }
+
+        .card-hover {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+            transform-style: preserve-3d;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-12px) rotateX(5deg) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-card-frame {
+            position: relative;
+            background: radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.15), transparent 45%),
+                        radial-gradient(circle at 85% 15%, rgba(236, 72, 153, 0.12), transparent 45%),
+                        rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+            border-radius: 28px;
+            padding: 1.5rem;
+        }
+
+        .hero-card-image {
+            width: 100%;
+            max-width: 520px;
+            display: block;
+            margin: 0 auto;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.02);
+            box-shadow: 0 30px 80px rgba(124, 58, 237, 0.35);
+        }
+
+        .proof-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 22px;
+            min-height: 240px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.14), rgba(236, 72, 153, 0.12));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .proof-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08), transparent 35%);
+            pointer-events: none;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .section-padding {
+            padding: 140px 0;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 1024px) {
+            .section-padding {
+                padding: 100px 0;
+            }
+            .hero-card-frame {
+                padding: 1.1rem;
+                border-radius: 20px;
+            }
+            .hero-card-image {
+                max-width: 420px;
+                border-radius: 18px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 80px 0;
+            }
+            .hero-bg h1 {
+                font-size: 2.25rem;
+                line-height: 1.15;
+            }
+            .hero-bg p {
+                font-size: 1rem;
+            }
+            .hero-card-frame {
+                padding: 1rem;
+            }
+            .hero-card-image {
+                max-width: 360px;
+            }
+            .mobile-stack {
+                flex-direction: column;
+            }
+            .mobile-gap {
+                gap: 1rem;
+            }
+            .mobile-px {
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
+            }
+            .mobile-hide-scroll {
+                display: none;
+            }
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .floating {
+            animation: floating 8s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translate(0, 0px) rotate(0deg); }
+            50% { transform: translate(0, -20px) rotate(5deg); }
+            100% { transform: translate(0, 0px) rotate(0deg); }
+        }
+
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .nav-hidden {
+            transform: translateY(-100%);
+        }
+
+        .nav-visible {
+            transform: translateY(0);
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .scroll-indicator {
+            width: 30px;
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .scroll-indicator::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 10px;
+            background: white;
+            border-radius: 2px;
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes scroll {
+            0% { opacity: 0; top: 8px; }
+            50% { opacity: 1; }
+            100% { opacity: 0; top: 24px; }
+        }
+
+        .glow {
+            box-shadow: 0 0 25px rgba(124, 58, 237, 0.6);
+        }
+
+        .glow-heavy {
+            box-shadow: 0 0 50px rgba(124, 58, 237, 0.8);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+            z-index: 1000;
+            transition: width 0.1s ease;
+        }
+
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(124, 58, 237, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .shine-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shine-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.7s;
+        }
+
+        .shine-effect:hover::before {
+            left: 100%;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .magnetic {
+            display: inline-block;
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+
+        .magnetic:hover {
+            transform: scale(1.05);
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(124, 58, 237, 0.3);
+            pointer-events: none;
+        }
+
+        .typing-demo {
+            width: 22ch;
+            animation: typing 2s steps(22), blink .5s step-end infinite alternate;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 3px solid;
+            font-family: monospace;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+        }
+            
+        @keyframes blink {
+            50% { border-color: transparent }
+        }
+
+        .flip-card {
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        .hologram-effect {
+            background: linear-gradient(125deg, 
+                rgba(124, 58, 237, 0.1) 0%, 
+                rgba(236, 72, 153, 0.1) 25%, 
+                rgba(59, 130, 246, 0.1) 50%, 
+                rgba(16, 185, 129, 0.1) 75%, 
+                rgba(124, 58, 237, 0.1) 100%);
+            background-size: 400% 400%;
+            animation: hologram 8s ease infinite;
+        }
+
+        @keyframes hologram {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .neon-glow {
+            box-shadow: 
+                0 0 5px rgba(124, 58, 237, 0.5),
+                0 0 10px rgba(124, 58, 237, 0.3),
+                0 0 15px rgba(124, 58, 237, 0.2),
+                0 0 20px rgba(124, 58, 237, 0.1);
+        }
+
+        .matrix-bg {
+            background: 
+                linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="%237c3aed" stroke-width="0.5" opacity="0.1"/></svg>');
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Progress Bar -->
+    <div class="progress-bar"></div>
+
+    <!-- Particle Container -->
+    <div id="particle-container"></div>
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 transition-all duration-500 nav-visible glass-effect-heavy" id="navbar">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center magnetic">
+                    <div class="w-10 h-10 rounded-lg gradient-bg flex items-center justify-center text-white font-bold text-xl mr-3 neon-glow">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <span class="text-2xl font-black text-white">CardSwap<span class="text-gradient">Hub</span></span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-10">
+                    <a href="#home" class="nav-link text-white/80 hover:text-white font-medium transition-all duration-300 relative group magnetic">
+                        <span>Home</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#how-it-works" class="nav-link text-white/80 hover:text-white font-medium transition-all duration-300 relative group magnetic">
+                        <span>How It Works</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#cards" class="nav-link text-white/80 hover:text-white font-medium transition-all duration-300 relative group magnetic">
+                        <span>Supported Cards</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#rates" class="nav-link text-white/80 hover:text-white font-medium transition-all duration-300 relative group magnetic">
+                        <span>Rates</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#testimonials" class="nav-link text-white/80 hover:text-white font-medium transition-all duration-300 relative group magnetic">
+                        <span>Testimonials</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </nav>
+                
+                <!-- CTA Button -->
+                <div class="hidden lg:block">
+                    <button class="gradient-bg text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 glow shine-effect magnetic">
+                        Get Started
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="lg:hidden text-white text-2xl magnetic">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-0 z-40 glass-effect-heavy text-white flex flex-col items-center justify-center lg:hidden">
+        <button id="close-menu" class="absolute top-6 right-6 text-2xl magnetic">
+            <i class="fas fa-times"></i>
+        </button>
+        <nav class="flex flex-col items-center space-y-8 text-xl">
+            <a href="#home" class="hover:text-purple-300 transition-colors magnetic">Home</a>
+            <a href="#how-it-works" class="hover:text-purple-300 transition-colors magnetic">How It Works</a>
+            <a href="#cards" class="hover:text-purple-300 transition-colors magnetic">Supported Cards</a>
+            <a href="#rates" class="hover:text-purple-300 transition-colors magnetic">Rates</a>
+            <a href="#testimonials" class="hover:text-purple-300 transition-colors magnetic">Testimonials</a>
+            <button class="gradient-bg text-white px-8 py-3 rounded-lg font-semibold mt-4 shine-effect magnetic">
+                Get Started
+            </button>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative text-white section-padding">
+        <div class="container mx-auto px-6 flex flex-col lg:flex-row items-center">
+            <div class="lg:w-1/2 mb-16 lg:mb-0 text-center lg:text-left">
+                <div class="inline-flex items-center px-4 py-2 rounded-full glass-effect border border-white/20 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-green-400 mr-2 animate-pulse"></span>
+                    <span class="text-sm">Trusted by 10,000+ Nigerians</span>
+                </div>
+                <h1 class="text-4xl lg:text-7xl font-black mb-6 leading-tight">
+                    <span class="gradient-text typing-demo">Premium Gift Card</span><br>
+                    <span class="text-white">Exchange Platform</span>
+                </h1>
+                <p class="text-lg lg:text-xl text-gray-300 mb-10 max-w-2xl">
+                    Experience the future of gift card trading with our AI-powered platform. 
+                    Get the highest rates, instant payouts, and bank-level security.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <button class="gradient-bg text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105 glow-heavy shine-effect magnetic w-full sm:w-auto">
+                        Start Trading Now
+                    </button>
+                    <button class="glass-effect text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 backdrop-blur-sm shine-effect border border-white/20 magnetic w-full sm:w-auto">
+                        <i class="fas fa-play-circle mr-2"></i> Watch Demo
+                    </button>
+                </div>
+
+                <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+                    <div class="flex items-center glass-effect rounded-xl p-4">
+                        <div class="w-10 h-10 rounded-full bg-green-500/15 text-green-400 flex items-center justify-center mr-3">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Bank-level Security</div>
+                            <div class="text-sm text-gray-400">AES-256, 2FA & fraud checks</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center glass-effect rounded-xl p-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-500/15 text-blue-400 flex items-center justify-center mr-3">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Instant Payouts</div>
+                            <div class="text-sm text-gray-400">Direct to bank in minutes</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center glass-effect rounded-xl p-4 sm:col-span-1">
+                        <div class="w-10 h-10 rounded-full bg-yellow-500/15 text-yellow-300 flex items-center justify-center mr-3">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Verified Rates</div>
+                            <div class="text-sm text-gray-400">Best offers, no hidden fees</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 grid grid-cols-3 gap-4 text-center">
+                    <div class="glass-effect rounded-xl p-4">
+                        <div class="text-3xl font-black counter" data-count="50">0</div>
+                        <div class="text-gray-400 text-sm">Card Types</div>
+                    </div>
+                    <div class="glass-effect rounded-xl p-4">
+                        <div class="text-3xl font-black counter" data-count="10000">0</div>
+                        <div class="text-gray-400 text-sm">Happy Users</div>
+                    </div>
+                    <div class="glass-effect rounded-xl p-4">
+                        <div class="text-3xl font-black counter" data-count="99">0</div>
+                        <div class="text-gray-400 text-sm">Success Rate</div>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:w-1/2 flex justify-center relative mt-10 lg:mt-0">
+                <div class="hero-card-frame w-full max-w-2xl card-hover">
+                    <img src="assets/images/gift-card-mockup/giftcards.png" alt="CardSwapHub gift card trading" class="hero-card-image">
+                    <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-gray-300">
+                        <div class="glass-effect rounded-xl p-4 flex items-center justify-between">
+                            <div>
+                                <div class="text-white font-semibold">Real-time Rates</div>
+                                <div class="text-xs text-gray-400">USA | UK | Canada | Euro</div>
+                            </div>
+                            <span class="text-green-400 font-bold">Up to 1,320/$</span>
+                        </div>
+                        <div class="glass-effect rounded-xl p-4 flex items-center justify-between">
+                            <div>
+                                <div class="text-white font-semibold">Instant Bank Payout</div>
+                                <div class="text-xs text-gray-400">Paystack & Flutterwave</div>
+                            </div>
+                            <span class="text-blue-300 font-bold">Under 5 mins</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2">
+            <div class="scroll-indicator"></div>
+        </div>
+    </section>
+
+    <!-- Trust Indicators -->
+    <section class="py-20 matrix-bg">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-8 rounded-2xl card-hover glass-effect">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mx-auto mb-6 neon-glow">
+                        <i class="fas fa-shield-alt text-purple-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Bank-Level Security</h3>
+                    <p class="text-gray-300">Military-grade encryption, 2FA, and secure transactions protect your data and funds.</p>
+                </div>
+                
+                <div class="text-center p-8 rounded-2xl card-hover glass-effect">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-green-500/20 to-cyan-500/20 flex items-center justify-center mx-auto mb-6 neon-glow">
+                        <i class="fas fa-bolt text-green-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Lightning Fast</h3>
+                    <p class="text-gray-300">AI-powered verification ensures payments in minutes, not hours or days.</p>
+                </div>
+                
+                <div class="text-center p-8 rounded-2xl card-hover glass-effect">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-yellow-500/20 to-orange-500/20 flex items-center justify-center mx-auto mb-6 neon-glow">
+                        <i class="fas fa-star text-yellow-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Premium Rates</h3>
+                    <p class="text-gray-300">Our AI algorithms ensure you always get the best possible rates in the market.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cashout Proof & Live Trading -->
+    <section class="py-20 hero-bg">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-start gap-10">
+                <div class="lg:w-2/5">
+                        <div class="inline-flex items-center px-3 py-2 rounded-full glass-effect border border-white/10 mb-4">
+                        <span class="w-2 h-2 rounded-full bg-green-400 mr-2 animate-pulse"></span>
+                        <span class="text-sm text-gray-200">Real cashouts - Real trades</span>
+                    </div>
+                    <h2 class="text-3xl lg:text-4xl font-black text-white mb-4">Cashout Proof & Live Deals</h2>
+                    <p class="text-gray-300 text-lg mb-6">See what buyers and sellers trust every day. Transparent rates, proof of payouts, and verifications that run in seconds.</p>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2"></i> Instant bank payouts via Paystack & Flutterwave</li>
+                        <li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2"></i> Screenshots of successful trades, refreshed daily</li>
+                        <li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2"></i> Live rate board for iTunes, Amazon, Steam, and more</li>
+                    </ul>
+                </div>
+
+                <div class="lg:w-3/5 grid grid-cols-1 lg:grid-cols-2 gap-6 w-full">
+                    <div class="proof-card glass-effect w-full">
+                        <div class="absolute inset-0 bg-gradient-to-b from-black/40 to-black/70"></div>
+                        <img src="assets/images/gift-card-mockup/giftcards.png" alt="Cashout proof" class="absolute inset-0 w-full h-full object-cover opacity-80">
+                        <div class="relative z-10 p-6 h-full flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <div class="text-white">
+                                    <div class="text-sm text-gray-300">Latest cashout</div>
+                                    <div class="text-2xl font-bold">₦485,000</div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-green-500/20 text-green-300 text-xs">Paid</span>
+                            </div>
+                            <div class="glass-effect rounded-xl p-4 backdrop-blur-md border border-white/10">
+                                <div class="flex justify-between text-sm text-gray-200 mb-2">
+                                    <span>iTunes $400 (USA)</span>
+                                    <span class="text-green-400 font-bold">₦1,320/$</span>
+                                </div>
+                                <div class="w-full bg-white/10 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-green-500 to-cyan-500 h-2 rounded-full" style="width: 100%"></div>
+                                </div>
+                                <div class="text-xs text-gray-300 mt-2">Processed in 4m 12s - Reference: CSH-98321</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="glass-effect rounded-2xl p-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <img src="assets/images/gift-card-mockup/giftcards.png" alt="Live offer" class="w-16 h-16 object-cover rounded-xl mr-3">
+                                <div>
+                                    <div class="text-white font-semibold">Amazon $200</div>
+                                    <div class="text-xs text-gray-400">UK | Code + Photo</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-green-400 font-bold text-lg">₦1,280/$</div>
+                                <div class="text-xs text-gray-400">Auto-verify</div>
+                            </div>
+                        </div>
+
+                        <div class="glass-effect rounded-2xl p-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <img src="assets/images/gift-card-mockup/giftcards.png" alt="Live offer" class="w-16 h-16 object-cover rounded-xl mr-3">
+                                <div>
+                                    <div class="text-white font-semibold">Steam €100</div>
+                                    <div class="text-xs text-gray-400">EU | Code only</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-green-400 font-bold text-lg">₦1,150/€</div>
+                                <div class="text-xs text-gray-400">Payout &lt; 5 mins</div>
+                            </div>
+                        </div>
+
+                        <div class="glass-effect rounded-2xl p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="text-white font-semibold">Live Rate Board</div>
+                                <span class="text-xs text-gray-400">Updated just now</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-3 text-sm text-gray-200">
+                                <div class="glass-effect rounded-lg p-3 text-center">
+                                    <div class="text-gray-400 text-xs">iTunes</div>
+                                    <div class="text-white font-bold">₦1,320/$</div>
+                                </div>
+                                <div class="glass-effect rounded-lg p-3 text-center">
+                                    <div class="text-gray-400 text-xs">Google Play</div>
+                                    <div class="text-white font-bold">₦1,240/$</div>
+                                </div>
+                                <div class="glass-effect rounded-lg p-3 text-center">
+                                    <div class="text-gray-400 text-xs">Amazon</div>
+                                    <div class="text-white font-bold">₦1,280/$</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-white">Recent Cashouts</h3>
+                    <span class="text-gray-400 text-sm">Swipe to view</span>
+                </div>
+                <div class="flex overflow-x-auto no-scrollbar gap-4 snap-x pb-2">
+                    <div class="snap-start min-w-[240px] glass-effect rounded-2xl p-4">
+                        <img src="assets/images/gift-card-mockup/giftcards.png" alt="Cashout proof" class="w-full h-32 object-cover rounded-lg mb-3">
+                        <div class="text-white font-semibold">Apple - $150</div>
+                        <div class="text-gray-400 text-sm">Paid ₦198,000 - 3 mins</div>
+                    </div>
+                    <div class="snap-start min-w-[240px] glass-effect rounded-2xl p-4">
+                        <img src="assets/images/gift-card-mockup/giftcards.png" alt="Cashout proof" class="w-full h-32 object-cover rounded-lg mb-3">
+                        <div class="text-white font-semibold">PlayStation - $100</div>
+                        <div class="text-gray-400 text-sm">Paid ₦129,000 - 5 mins</div>
+                    </div>
+                    <div class="snap-start min-w-[240px] glass-effect rounded-2xl p-4">
+                        <img src="assets/images/gift-card-mockup/giftcards.png" alt="Cashout proof" class="w-full h-32 object-cover rounded-lg mb-3">
+                        <div class="text-white font-semibold">Steam - €80</div>
+                        <div class="text-gray-400 text-sm">Paid ₦92,000 - 4 mins</div>
+                    </div>
+                    <div class="snap-start min-w-[240px] glass-effect rounded-2xl p-4">
+                        <img src="assets/images/gift-card-mockup/giftcards.png" alt="Cashout proof" class="w-full h-32 object-cover rounded-lg mb-3">
+                        <div class="text-white font-semibold">Amazon - $300</div>
+                        <div class="text-gray-400 text-sm">Paid ₦384,000 - 6 mins</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supported Cards -->
+    <section id="cards" class="py-20 matrix-bg">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl lg:text-5xl font-black mb-6 text-white">Supported Gift Cards</h2>
+                <p class="text-xl text-gray-300">We accept a wide variety of gift cards from popular brands and retailers worldwide</p>
+            </div>
+            
+            <!-- Card Brands -->
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <!-- Card Brand 1 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-effect rounded-2xl p-6 flex items-center justify-center card-hover">
+                            <div class="text-center">
+                                <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center mx-auto mb-3 neon-glow">
+                                    <i class="fab fa-apple text-white text-2xl"></i>
+                                </div>
+                                <span class="font-medium text-white">iTunes</span>
+                            </div>
+                        </div>
+                        <div class="flip-card-back glass-effect rounded-2xl p-6 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-white font-bold mb-2">iTunes Cards</div>
+                                <div class="text-sm text-gray-300">USA, UK, CA, AU</div>
+                                <div class="text-green-400 font-bold mt-2">Rate: ₦1,250/$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card Brand 2 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-effect rounded-2xl p-6 flex items-center justify-center card-hover">
+                            <div class="text-center">
+                                <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-green-500 to-green-700 flex items-center justify-center mx-auto mb-3 neon-glow">
+                                    <i class="fab fa-google-play text-white text-2xl"></i>
+                                </div>
+                                <span class="font-medium text-white">Google Play</span>
+                            </div>
+                        </div>
+                        <div class="flip-card-back glass-effect rounded-2xl p-6 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-white font-bold mb-2">Google Play</div>
+                                <div class="text-sm text-gray-300">USA, UK, CA</div>
+                                <div class="text-green-400 font-bold mt-2">Rate: ₦1,200/$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card Brand 3 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-effect rounded-2xl p-6 flex items-center justify-center card-hover">
+                            <div class="text-center">
+                                <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-gray-800 to-black flex items-center justify-center mx-auto mb-3 neon-glow">
+                                    <i class="fab fa-steam text-white text-2xl"></i>
+                                </div>
+                                <span class="font-medium text-white">Steam</span>
+                            </div>
+                        </div>
+                        <div class="flip-card-back glass-effect rounded-2xl p-6 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-white font-bold mb-2">Steam Wallet</div>
+                                <div class="text-sm text-gray-300">Global</div>
+                                <div class="text-green-400 font-bold mt-2">Rate: ₦1,180/$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card Brand 4 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-effect rounded-2xl p-6 flex items-center justify-center card-hover">
+                            <div class="text-center">
+                                <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center mx-auto mb-3 neon-glow">
+                                    <i class="fab fa-amazon text-white text-2xl"></i>
+                                </div>
+                                <span class="font-medium text-white">Amazon</span>
+                            </div>
+                        </div>
+                        <div class="flip-card-back glass-effect rounded-2xl p-6 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-white font-bold mb-2">Amazon</div>
+                                <div class="text-sm text-gray-300">USA, UK, CA, DE</div>
+                                <div class="text-green-400 font-bold mt-2">Rate: ₦1,220/$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card Brand 5 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-effect rounded-2xl p-6 flex items-center justify-center card-hover">
+                            <div class="text-center">
+                                <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center mx-auto mb-3 neon-glow">
+                                    <i class="fab fa-netflix text-white text-2xl"></i>
+                                </div>
+                                <span class="font-medium text-white">Netflix</span>
+                            </div>
+                        </div>
+                        <div class="flip-card-back glass-effect rounded-2xl p-6 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-white font-bold mb-2">Netflix</div>
+                                <div class="text-sm text-gray-300">Global</div>
+                                <div class="text-green-400 font-bold mt-2">Rate: ₦1,150/$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card Brand 6 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-effect rounded-2xl p-6 flex items-center justify-center card-hover">
+                            <div class="text-center">
+                                <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center mx-auto mb-3 neon-glow">
+                                    <i class="fab fa-ebay text-white text-2xl"></i>
+                                </div>
+                                <span class="font-medium text-white">eBay</span>
+                            </div>
+                        </div>
+                        <div class="flip-card-back glass-effect rounded-2xl p-6 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-white font-bold mb-2">eBay</div>
+                                <div class="text-sm text-gray-300">USA, UK, DE</div>
+                                <div class="text-green-400 font-bold mt-2">Rate: ₦1,190/$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="glass-effect text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 shine-effect border border-white/20 magnetic">
+                    View All 50+ Cards
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exchange Rates -->
+    <section id="rates" class="py-20 matrix-bg">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl lg:text-5xl font-black mb-6 text-white">Live Exchange Rates</h2>
+                <p class="text-xl text-gray-300">Get the best value for your gift cards with our competitive rates updated in real-time</p>
+            </div>
+            
+            <div class="glass-effect rounded-2xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="glass-effect-heavy">
+                            <tr>
+                                <th class="py-4 px-6 text-left font-semibold text-white">Gift Card</th>
+                                <th class="py-4 px-6 text-left font-semibold text-white">Min. Amount</th>
+                                <th class="py-4 px-6 text-left font-semibold text-white">Rate</th>
+                                <th class="py-4 px-6 text-left font-semibold text-white">Amount in Naira</th>
+                                <th class="py-4 px-6 text-left font-semibold text-white">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-700">
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="py-4 px-6 flex items-center">
+                                    <div class="w-8 h-8 rounded bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center mr-3 neon-glow">
+                                        <i class="fab fa-apple text-white"></i>
+                                    </div>
+                                    <span class="text-white">iTunes US</span>
+                                </td>
+                                <td class="py-4 px-6 text-white">$50</td>
+                                <td class="py-4 px-6 text-green-400">₦1,250</td>
+                                <td class="py-4 px-6 font-semibold text-white">₦62,500</td>
+                                <td class="py-4 px-6">
+                                    <button class="gradient-bg text-white px-4 py-2 rounded-lg text-sm transition-colors shine-effect magnetic">
+                                        Trade Now
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="py-4 px-6 flex items-center">
+                                    <div class="w-8 h-8 rounded bg-gradient-to-br from-green-500 to-green-700 flex items-center justify-center mr-3 neon-glow">
+                                        <i class="fab fa-google-play text-white"></i>
+                                    </div>
+                                    <span class="text-white">Google Play</span>
+                                </td>
+                                <td class="py-4 px-6 text-white">$25</td>
+                                <td class="py-4 px-6 text-green-400">₦1,200</td>
+                                <td class="py-4 px-6 font-semibold text-white">₦30,000</td>
+                                <td class="py-4 px-6">
+                                    <button class="gradient-bg text-white px-4 py-2 rounded-lg text-sm transition-colors shine-effect magnetic">
+                                        Trade Now
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="py-4 px-6 flex items-center">
+                                    <div class="w-8 h-8 rounded bg-gradient-to-br from-gray-800 to-black flex items-center justify-center mr-3 neon-glow">
+                                        <i class="fab fa-steam text-white"></i>
+                                    </div>
+                                    <span class="text-white">Steam</span>
+                                </td>
+                                <td class="py-4 px-6 text-white">$20</td>
+                                <td class="py-4 px-6 text-green-400">₦1,180</td>
+                                <td class="py-4 px-6 font-semibold text-white">₦23,600</td>
+                                <td class="py-4 px-6">
+                                    <button class="gradient-bg text-white px-4 py-2 rounded-lg text-sm transition-colors shine-effect magnetic">
+                                        Trade Now
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="py-4 px-6 flex items-center">
+                                    <div class="w-8 h-8 rounded bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center mr-3 neon-glow">
+                                        <i class="fab fa-amazon text-white"></i>
+                                    </div>
+                                    <span class="text-white">Amazon US</span>
+                                </td>
+                                <td class="py-4 px-6 text-white">$50</td>
+                                <td class="py-4 px-6 text-green-400">₦1,220</td>
+                                <td class="py-4 px-6 font-semibold text-white">₦61,000</td>
+                                <td class="py-4 px-6">
+                                    <button class="gradient-bg text-white px-4 py-2 rounded-lg text-sm transition-colors shine-effect magnetic">
+                                        Trade Now
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <button class="text-white hover:text-purple-300 font-medium flex items-center justify-center mx-auto magnetic">
+                    View All Rates <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-20 matrix-bg">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl lg:text-5xl font-black mb-6 text-white">How It Works</h2>
+                <p class="text-xl text-gray-300">Selling your gift cards is simple, secure, and fast with our streamlined process</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="text-center p-8 rounded-2xl card-hover glass-effect relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-12 h-12 rounded-full gradient-bg flex items-center justify-center text-white font-bold text-xl neon-glow">
+                        1
+                    </div>
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mx-auto mb-6 mt-4 neon-glow">
+                        <i class="fas fa-user-plus text-purple-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Create Account</h3>
+                    <p class="text-gray-300">Sign up in less than 2 minutes with just your email and phone number.</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="text-center p-8 rounded-2xl card-hover glass-effect relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-12 h-12 rounded-full gradient-bg flex items-center justify-center text-white font-bold text-xl neon-glow">
+                        2
+                    </div>
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mx-auto mb-6 mt-4 neon-glow">
+                        <i class="fas fa-upload text-purple-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Upload Card</h3>
+                    <p class="text-gray-300">Submit your gift card details via image, e-code, or receipt.</p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="text-center p-8 rounded-2xl card-hover glass-effect relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-12 h-12 rounded-full gradient-bg flex items-center justify-center text-white font-bold text-xl neon-glow">
+                        3
+                    </div>
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mx-auto mb-6 mt-4 neon-glow">
+                        <i class="fas fa-check-circle text-purple-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">We Verify</h3>
+                    <p class="text-gray-300">Our AI system verifies your card and approves the transaction.</p>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="text-center p-8 rounded-2xl card-hover glass-effect relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-12 h-12 rounded-full gradient-bg flex items-center justify-center text-white font-bold text-xl neon-glow">
+                        4
+                    </div>
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mx-auto mb-6 mt-4 neon-glow">
+                        <i class="fas fa-money-bill-wave text-purple-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Get Paid</h3>
+                    <p class="text-gray-300">Receive your money instantly via bank transfer to your Nigerian account.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-20 matrix-bg">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl lg:text-5xl font-black mb-6 text-white">What Our Customers Say</h2>
+                <p class="text-xl text-gray-300">Join thousands of satisfied Nigerians who trust CardSwapHub</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="glass-effect rounded-2xl p-6 card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mr-4 neon-glow">
+                            <span class="text-purple-400 font-bold">AO</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Adedayo O.</h4>
+                            <p class="text-gray-400 text-sm">Lagos</p>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-400 mb-2">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300">"Excellent support and fast payment! I sold my iTunes card and got paid within minutes. Highly recommended!"</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="glass-effect rounded-2xl p-6 card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mr-4 neon-glow">
+                            <span class="text-purple-400 font-bold">CJ</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Chiamaka J.</h4>
+                            <p class="text-gray-400 text-sm">Abuja</p>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-400 mb-2">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300">"I was skeptical at first, but CardSwapHub delivered as promised. The rates are competitive and the process is straightforward."</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="glass-effect rounded-2xl p-6 card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mr-4 neon-glow">
+                            <span class="text-purple-400 font-bold">TO</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Tunde O.</h4>
+                            <p class="text-gray-400 text-sm">Ibadan</p>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-400 mb-2">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300">"The customer service is exceptional. They guided me through my first transaction and I've been a loyal customer since."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 gradient-bg text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl lg:text-5xl font-black mb-6">Ready to Trade Your Gift Cards?</h2>
+            <p class="text-xl mb-10 max-w-2xl mx-auto">Join thousands of Nigerians who trust CardSwapHub for secure and fast gift card trading.</p>
+            <button class="glass-effect text-white px-10 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105 glow-heavy shine-effect magnetic border border-white/20">
+                Get Started Now
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 rounded-lg gradient-bg flex items-center justify-center text-white font-bold text-xl mr-3 neon-glow">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <span class="text-2xl font-black">CardSwap<span class="text-gradient">Hub</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-6">Trade Smart. Get Paid Fast. The most secure platform for trading gift cards in Nigeria.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-purple-600 transition-colors magnetic">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-purple-600 transition-colors magnetic">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-purple-600 transition-colors magnetic">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-white">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors magnetic">Home</a></li>
+                        <li><a href="#how-it-works" class="text-gray-400 hover:text-white transition-colors magnetic">How It Works</a></li>
+                        <li><a href="#cards" class="text-gray-400 hover:text-white transition-colors magnetic">Supported Cards</a></li>
+                        <li><a href="#rates" class="text-gray-400 hover:text-white transition-colors magnetic">Rates</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 hover:text-white transition-colors magnetic">Testimonials</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Support -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-white">Support</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-envelope mr-3"></i> support@cardswaphub.xyz
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-phone mr-3"></i> +234 801 234 5678
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fab fa-whatsapp mr-3"></i> +234 901 234 5678
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-white">Stay Updated</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to get notifications on rate changes and new features.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="bg-gray-800 text-white px-4 py-3 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-purple-500 w-full">
+                        <button class="gradient-bg hover:bg-purple-700 px-4 py-3 rounded-r-lg transition-colors magnetic">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 CardSwapHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.add('open');
+        });
+
+        document.getElementById('close-menu').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.remove('open');
+        });
+
+        // Navbar scroll effect
+        let lastScrollY = window.scrollY;
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', () => {
+            if (lastScrollY < window.scrollY && window.scrollY > 100) {
+                navbar.classList.add('nav-hidden');
+            } else {
+                navbar.classList.remove('nav-hidden');
+            }
+            
+            lastScrollY = window.scrollY;
+            
+            // Progress bar
+            const winHeight = window.innerHeight;
+            const docHeight = document.documentElement.scrollHeight;
+            const scrollTop = window.pageYOffset;
+            const trackLength = docHeight - winHeight;
+            const progress = Math.floor(scrollTop / trackLength * 100);
+            
+            document.querySelector('.progress-bar').style.width = progress + '%';
+        });
+
+        // Counter animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-count');
+                const count = +counter.innerText;
+                const increment = target / speed;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(animateCounters, 1);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        };
+
+        // Particle System
+        function createParticles() {
+            const container = document.getElementById('particle-container');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 5 + 1;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 20;
+                const duration = Math.random() * 10 + 10;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animation = `floating ${duration}s ease-in-out ${delay}s infinite`;
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Magnetic button effect
+        document.querySelectorAll('.magnetic').forEach(button => {
+            button.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const deltaX = (x - centerX) / centerX;
+                const deltaY = (y - centerY) / centerY;
+                
+                this.style.transform = `translate(${deltaX * 10}px, ${deltaY * 10}px) scale(1.05)`;
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'translate(0, 0) scale(1)';
+            });
+        });
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+        // Hero section animations
+        gsap.from('.hero-bg h1', {
+            duration: 1.5,
+            y: 100,
+            opacity: 0,
+            ease: 'power4.out',
+            stagger: 0.2
+        });
+
+        gsap.from('.hero-bg p', {
+            duration: 1.5,
+            y: 50,
+            opacity: 0,
+            delay: 0.5,
+            ease: 'power3.out'
+        });
+
+        gsap.from('.hero-bg button', {
+            duration: 1,
+            y: 30,
+            opacity: 0,
+            delay: 1,
+            stagger: 0.2,
+            ease: 'power3.out'
+        });
+
+        gsap.from('.floating', {
+            duration: 1.5,
+            y: 50,
+            opacity: 0,
+            delay: 1.2,
+            stagger: 0.3,
+            ease: 'power3.out'
+        });
+
+        // Section animations
+        gsap.utils.toArray('section').forEach(section => {
+            gsap.from(section, {
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top 80%',
+                    end: 'bottom 20%',
+                    toggleActions: 'play none none reverse'
+                },
+                y: 80,
+                opacity: 0,
+                duration: 1.2,
+                ease: 'power3.out'
+            });
+        });
+
+        // Card hover animations
+        gsap.utils.toArray('.card-hover').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                gsap.to(card, {
+                    y: -15,
+                    rotationX: 5,
+                    duration: 0.5,
+                    ease: 'power2.out'
+                });
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card, {
+                    y: 0,
+                    rotationX: 0,
+                    duration: 0.5,
+                    ease: 'power2.out'
+                });
+            });
+        });
+
+        // Start counter animation when in view
+        ScrollTrigger.create({
+            trigger: ".counter",
+            start: "top 80%",
+            onEnter: animateCounters
+        });
+
+        // Initialize particles
+        createParticles();
+    </script>
+</body>
+</html>

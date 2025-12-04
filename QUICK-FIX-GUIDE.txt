@@ -1,0 +1,152 @@
+╔══════════════════════════════════════════════════════════════╗
+║   QUICK FIX GUIDE - Bank Account "Invalid account number"   ║
+║                     ✅ DEEP FIX APPLIED                       ║
+╚══════════════════════════════════════════════════════════════╝
+
+🔥 IMMEDIATE STEPS TO FIX YOUR ISSUE:
+
+┌─────────────────────────────────────────────────────────────┐
+│ STEP 1: Update Database Schema (30 seconds)                 │
+└─────────────────────────────────────────────────────────────┘
+
+Option A - Using phpMyAdmin:
+1. Open phpMyAdmin
+2. Select "cardswaphub" database
+3. Go to SQL tab
+4. Paste and run:
+
+   ALTER TABLE bank_accounts 
+   ADD COLUMN IF NOT EXISTS bank_code VARCHAR(10) 
+   DEFAULT NULL AFTER bank_name;
+
+5. Click "Go"
+
+Option B - Import SQL File:
+1. Go to phpMyAdmin → Import
+2. Choose file: database/update-schema.sql
+3. Click "Go"
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ STEP 2: Run Auto-Fix Script (1 minute)                      │
+└─────────────────────────────────────────────────────────────┘
+
+1. Open your browser
+2. Navigate to:
+   http://localhost/cardswaphubs/fix-encryption-issue.php
+
+3. Wait for the script to complete
+4. Read the results:
+   - ✅ Fixed accounts = Working perfectly
+   - ❌ Failed accounts = Need user to re-add
+
+5. Note which accounts failed (if any)
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ STEP 3: Fix Your Corrupted Account (2 minutes)              │
+└─────────────────────────────────────────────────────────────┘
+
+1. Login to your account
+2. Go to Profile page
+3. Scroll to "Bank Accounts" section
+4. Look for RED WARNING banner that says:
+   "⚠ Encryption Error: This account needs to be re-added"
+
+5. Click the RED "Delete" button on that account
+6. Click "Add Bank Account"
+7. Re-enter your bank details:
+   - Select Bank
+   - Enter Account Number (will auto-verify)
+   - Click "Add Account"
+
+8. DONE! ✅
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ STEP 4: Test Withdrawal (1 minute)                          │
+└─────────────────────────────────────────────────────────────┘
+
+1. Go to Withdraw page
+2. Select your bank account
+3. Enter amount
+4. Click "Request Withdrawal"
+5. Should work without errors! ✅
+
+
+═══════════════════════════════════════════════════════════════
+
+🎯 WHAT WAS FIXED:
+
+✅ Enhanced decryption with detailed error logging
+✅ Added missing database column (bank_code)
+✅ Improved error messages (tells you what to do)
+✅ Added delete button for corrupted accounts
+✅ Visual warnings on profile page
+✅ Auto-fix script for existing accounts
+✅ Better encryption format for new accounts
+
+═══════════════════════════════════════════════════════════════
+
+🔍 HOW TO KNOW IT'S FIXED:
+
+BEFORE:
+- ❌ "Invalid account number" error on withdraw
+- ❌ Empty decrypted account number in logs
+- ❌ Can't withdraw funds
+
+AFTER:
+- ✅ No errors on withdraw page
+- ✅ Account number decrypts properly
+- ✅ Withdrawal requests work smoothly
+- ✅ Clear warnings if account needs re-adding
+
+═══════════════════════════════════════════════════════════════
+
+📋 TROUBLESHOOTING:
+
+Problem: Still getting "Invalid account number"
+Solution: 
+  1. Check if you ran STEP 1 (database update)
+  2. Delete the corrupted account from Profile
+  3. Re-add the account fresh
+  4. Try withdrawal again
+
+Problem: Can't see delete button
+Solution:
+  1. Clear browser cache
+  2. Hard refresh (Ctrl+F5)
+  3. If still not there, check profile.php was updated
+
+Problem: Auto-fix script shows errors
+Solution:
+  1. Check error.log for details
+  2. Verify ENCRYPTION_KEY in config.php hasn't changed
+  3. Manually delete and re-add accounts
+
+═══════════════════════════════════════════════════════════════
+
+📝 FILES THAT WERE MODIFIED:
+
+1. includes/security.php          → Better decryption
+2. api/withdrawals/request.php    → Better error handling
+3. api/user/bank_account.php      → Delete functionality
+4. profile.php                    → Visual warnings + delete
+5. database/update-schema.sql     → Schema fixes
+6. fix-encryption-issue.php       → Diagnostic tool
+
+═══════════════════════════════════════════════════════════════
+
+⚡ AFTER YOU COMPLETE THE FIX:
+
+1. Test with a small withdrawal amount
+2. Check that no errors appear
+3. Verify funds are deducted from balance
+4. Admin should see withdrawal request for approval
+
+ALL DONE! Your system is now fully functional! 🎉
+
+═══════════════════════════════════════════════════════════════
+
+Need Help? Check ENCRYPTION-FIX-README.md for detailed info.
+
